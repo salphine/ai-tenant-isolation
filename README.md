@@ -1,14 +1,10 @@
-Here is the **final, perfectly formatted README** with all 7 screenshots placed in their correct logical sections. Copy this entire block and paste it into your GitHub `README.md` file.
 
-***
-
-```markdown
 # AI Tenant Isolation Assurance Platform (Kubernetes)
 
-## 📌 Executive Summary
+##  Executive Summary
 Multi-tenant AI platforms require strict isolation between tenants' data, compute, and network. This project implements a **Kubernetes-based tenant isolation platform** for AI workloads. Two tenants run isolated RAG applications, with controls at the namespace, network policy, and RBAC layers. A simulated cross-tenant data exfiltration attack is blocked, proving the isolation holds.
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```mermaid
 graph TD
@@ -36,7 +32,7 @@ graph TD
 3. **RBAC:** Each tenant has a ServiceAccount scoped to its namespace with read-only access.
 4. **Audit:** Kubernetes audit logs capture access attempts.
 
-## 🧪 Evidence
+##  Evidence
 
 ### 1. Both Tenants Running
 <img width="1366" height="192" alt="Both Tenants Running" src="https://github.com/user-attachments/assets/569984f5-1924-46cc-bf11-6807315cd94c" />
@@ -57,7 +53,7 @@ Tenant A's pod successfully reached its own service, proving the policy allows l
 ### 5. Reverse Direction (Tenant B → Tenant A) Blocked
 <img width="1364" height="127" alt="Reverse Direction Blocked" src="https://github.com/user-attachments/assets/cdc38f41-988b-4459-9156-19aed6405457" />
 
-## 🎯 Senior-Level Skills Demonstrated
+##  Skills Demonstrated
 - **Cloud-Native AI Security:** Kubernetes, Network Policies, RBAC
 - **Tenant Isolation Assurance:** Compute, network, and data boundaries
 - **Zero-Trust Networking:** Default-deny with explicit allow rules
@@ -65,7 +61,7 @@ Tenant A's pod successfully reached its own service, proving the policy allows l
 - **Infrastructure as Code:** Declarative YAML manifests
 - **DNS Egress Control:** Explicit DNS allowlist while blocking cross-namespace traffic
 
-## 🚀 How to Run
+##  How to Run
 1. Create cluster: `kind create cluster --name ai-isolation --config kind-config.yaml`
 2. Apply namespaces: `kubectl apply -f manifests/namespaces.yaml`
 3. Apply RBAC: `kubectl apply -f manifests/rbac.yaml`
@@ -77,4 +73,3 @@ Tenant A's pod successfully reached its own service, proving the policy allows l
 
 ---
 *Conducted by Salphine Chemos as part of an AI Security Engineering portfolio.*
-```
