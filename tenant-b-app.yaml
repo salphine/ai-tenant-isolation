@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-app-b
+  namespace: tenant-b
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-app-b
+  template:
+    metadata:
+      labels:
+        app: rag-app-b
+    spec:
+      serviceAccountName: tenant-b-sa
+      containers:
+        - name: rag-app
+          image: python:3.12-slim
+          command: ["python", "-c"]
+          args:
+            - |
+              import http.server
+              import socketserver
+              class Handler(http.server.SimpleHTTPRequestHandler):
+                  def do_GET(self):
+                      self.send_response(200)
+                      self.end_headers()
+                      self.wfile.write(b"Tenant B RAG App - Data: [SECRET-B]")
+              with socketserver.TCPServer(("", 8000), Handler) as httpd:
+                  httpd.serve_forever()
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-app-b
+  namespace: tenant-b
+spec:
+  selector:
+    app: rag-app-b
+  ports:
+    - port: 8000
+      targetPort: 8000
